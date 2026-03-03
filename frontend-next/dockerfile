@@ -1,0 +1,20 @@
+# Use Node 18 slim image
+FROM node:18-alpine
+
+# Set working directory
+WORKDIR /app
+
+# Copy package files
+COPY package*.json ./
+
+# Install dependencies
+RUN npm install
+
+# Copy all source code
+COPY . .
+
+# Expose frontend port
+EXPOSE 3000
+
+# Start dev server (for production replace with build & serve)
+CMD ["npm", "run", "dev"]

@@ -1,0 +1,61 @@
+version: "3.9"
+
+services:
+
+  db:
+    image: postgres:15
+    container_name: tibetan_db
+    restart: always
+    environment:
+      POSTGRES_DB: tibetan_music
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  redis:
+    image: redis:alpine
+    container_name: tibetan_redis
+    ports:
+      - "6379:6379"
+
+  backend:
+    build: ./backend
+    container_name: tibetan_backend
+    command: sh -c "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
+    volumes:
+      - ./backend:/app
+    env_file:
+      - .env
+    depends_on:
+      - db
+      - redis
+    ports:
+      - "8000:8000"
+
+  ai_service:
+    build: ./ai_service
+    container_name: tibetan_ai
+    volumes:
+      - ./ai_service:/app
+      - model_cache:/root/.cache/huggingface
+    env_file:
+      - .env
+    ports:
+      - "8001:8001"
+
+  frontend:
+    build: ./frontend-next
+    container_name: tibetan_frontend
+    volumes:
+      - ./frontend-next:/app
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
+  model_cache:
