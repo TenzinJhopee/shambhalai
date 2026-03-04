@@ -1,0 +1,6 @@
+# audiocraft — no version pin, resolves against torch already in base image
+audiocraft
+
+# Audio processing
+soundfile
+librosa
