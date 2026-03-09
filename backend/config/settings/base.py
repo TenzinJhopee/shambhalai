@@ -22,7 +22,7 @@ THIRD_PARTY_APPS = [
     "rest_framework_simplejwt",
     "corsheaders",
     "drf_spectacular",
-    "django_celery_results",
+    #"django_celery_results",
 ]
 
 LOCAL_APPS = [
@@ -64,7 +64,7 @@ WSGI_APPLICATION = "config.wsgi.application"
 # Database — parse DATABASE_URL manually (no extra dependency needed)
 import urllib.parse
 
-_db_url = os.environ.get("DATABASE_URL", "postgresql://tibetan:devpassword@localhost:5432/tibetan_ai")
+_db_url = os.environ.get("DATABASE_URL", "postgresql://tibetan:devpassword@db:5432/tibetan_ai")
 _parsed = urllib.parse.urlparse(_db_url)
 
 DATABASES = {

@@ -5,6 +5,15 @@ djangorestframework-simplejwt==5.3.1
 django-cors-headers==4.3.1
 drf-spectacular==0.27.1
 
+
+# --- Added for FastAPI Music Engine ---
+fastapi==0.109.0
+uvicorn==0.27.0
+# For handling file uploads/streaming efficiently
+python-multipart==0.0.6 
+# To ensure FastAPI can talk to the shared Redis cache
+async-timeout==4.0.3
+
 # ── Database ─────────────────────────────────────────────────
 psycopg2-binary==2.9.9
 

@@ -40,7 +40,14 @@ RUN pip install --no-cache-dir whitenoise==6.6.0
 RUN pip install --no-cache-dir gunicorn==21.2.0
 RUN pip install --no-cache-dir python-dotenv==1.0.1
 
+# ── FastAPI Additions (Add these) ──────────────────────────────
+RUN pip install --no-cache-dir fastapi==0.109.0
+RUN pip install --no-cache-dir uvicorn==0.27.0
+RUN pip install --no-cache-dir python-multipart==0.0.6
+
 COPY backend/ .
 
+# Note: keep EXPOSE 8000, but Docker Compose will handle 8001 for you.
 EXPOSE 8000
-CMD ["gunicorn", "config.wsgi:application", "--bind", "0.0.0.0:8000", "--workers", "3", "--timeout", "120"]
+EXPOSE 8001
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8001"]
