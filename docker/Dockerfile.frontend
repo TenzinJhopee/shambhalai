@@ -1,0 +1,19 @@
+FROM node:20-alpine
+
+WORKDIR /app
+
+ENV NODE_ENV=development
+
+# Install deps for native modules (needed by some npm packages on alpine)
+RUN apk add --no-cache libc6-compat
+
+COPY frontend/package.json ./
+
+# Install with legacy peer deps flag to avoid peer conflict errors
+# --verbose so if it fails you can see exactly which package breaks
+RUN npm install --legacy-peer-deps --verbose
+
+COPY frontend/ .
+
+EXPOSE 3000
+CMD ["npm", "run", "dev"]

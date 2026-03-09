@@ -1,7 +1,32 @@
-Django==4.2
-djangorestframework
-psycopg2-binary
-redis
-celery
-requests
-azure-storage-blob
+# ── Django Core ─────────────────────────────────────────────
+django==4.2.9
+djangorestframework==3.14.0
+djangorestframework-simplejwt==5.3.1
+django-cors-headers==4.3.1
+drf-spectacular==0.27.1
+
+
+# --- Added for FastAPI Music Engine ---
+fastapi==0.109.0
+uvicorn==0.27.0
+# For handling file uploads/streaming efficiently
+python-multipart==0.0.6 
+# To ensure FastAPI can talk to the shared Redis cache
+async-timeout==4.0.3
+
+# ── Database ─────────────────────────────────────────────────
+psycopg2-binary==2.9.9
+
+# ── Task Queue ───────────────────────────────────────────────
+celery==5.3.6
+redis==5.0.1
+django-celery-results==2.5.1
+
+# ── Azure ────────────────────────────────────────────────────
+azure-storage-blob==12.19.1
+
+# ── Utils ────────────────────────────────────────────────────
+Pillow==10.2.0
+whitenoise==6.6.0
+gunicorn==21.2.0
+python-dotenv==1.0.1

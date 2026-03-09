@@ -1,0 +1,53 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+ENV DEBIAN_FRONTEND=noninteractive
+ENV TZ=UTC
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    libpq-dev \
+    ffmpeg \
+    tzdata \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN pip install --no-cache-dir --upgrade pip setuptools wheel
+
+# ── Django core ───────────────────────────────────────────────
+RUN pip install --no-cache-dir django==4.2.9
+RUN pip install --no-cache-dir djangorestframework==3.14.0
+RUN pip install --no-cache-dir djangorestframework-simplejwt==5.3.1
+RUN pip install --no-cache-dir django-cors-headers==4.3.1
+RUN pip install --no-cache-dir drf-spectacular==0.27.1
+
+# ── Database ──────────────────────────────────────────────────
+RUN pip install --no-cache-dir psycopg2-binary==2.9.9
+
+# ── Task queue ────────────────────────────────────────────────
+RUN pip install --no-cache-dir celery==5.3.6
+RUN pip install --no-cache-dir redis==5.0.1
+RUN pip install --no-cache-dir django-celery-results==2.5.1
+
+# ── Azure ─────────────────────────────────────────────────────
+RUN pip install --no-cache-dir azure-storage-blob==12.19.1
+
+# ── Utils ─────────────────────────────────────────────────────
+RUN pip install --no-cache-dir Pillow==10.2.0
+RUN pip install --no-cache-dir whitenoise==6.6.0
+RUN pip install --no-cache-dir gunicorn==21.2.0
+RUN pip install --no-cache-dir python-dotenv==1.0.1
+
+# ── FastAPI Additions (Add these) ──────────────────────────────
+RUN pip install --no-cache-dir fastapi==0.109.0
+RUN pip install --no-cache-dir uvicorn==0.27.0
+RUN pip install --no-cache-dir python-multipart==0.0.6
+
+COPY backend/ .
+
+# Note: keep EXPOSE 8000, but Docker Compose will handle 8001 for you.
+EXPOSE 8000
+EXPOSE 8001
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8001"]
